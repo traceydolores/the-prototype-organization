@@ -24,8 +24,12 @@ Spec format:
     {"type": "handoff", "eyebrow": "Go Further", "body": "One sentence.",
      "url": "https://portal.theprototype.org/#/start", "label": "portal.theprototype.org/#/start"}
   ],
-  "note": "Optional small line at the bottom, such as a research basis or disclaimer."
+  "note": "Optional small line at the bottom, such as a research basis or disclaimer.",
+  "theme": {"band": "light", "accent": "#C2508F", "accent_text": "#A63D78"}   # optional
 }
+
+Section type "timeline" is a cleaner agenda: {"heading": "...", "type": "timeline",
+"items": [{"time": "5 min", "title": "Open", "body": "What happens."}]}.
 
 Text is never shrunk to fit. If content overflows, the script exits with an
 error so the wording can be shortened instead.
@@ -156,8 +160,9 @@ def steps(items):
                 [0.38 * inch, W - 0.38 * inch])
 
 
-def bullets(items):
-    return grid([[p("•", "dot"), p(it, "body")] for it in items],
+def bullets(items, color=None):
+    dot = ParagraphStyle("dot_c", parent=S["dot"], textColor=HexColor(color)) if color else S["dot"]
+    return grid([[Paragraph("•", dot), p(it, "body")] for it in items],
                 [0.22 * inch, W - 0.22 * inch])
 
 
@@ -167,6 +172,17 @@ def agenda(items):
     return grid(rows, [0.85 * inch, W - 0.85 * inch],
                 [("TOPPADDING", (0, 0), (-1, -1), 4),
                  ("LINEBELOW", (0, 0), (-1, -2), 0.5, RULE)])
+
+
+def timeline(items, accent, accent_text):
+    t_style = ParagraphStyle("tl_time", parent=S["time"], textColor=HexColor(accent_text))
+    rows = [[Paragraph(escape(it.get("time", "")), t_style), titled(it.get("title", ""), it.get("body", ""))]
+            for it in items]
+    return grid(rows, [0.85 * inch, W - 0.85 * inch],
+                [("LINEBEFORE", (1, 0), (1, -1), 1.6, HexColor(accent)),
+                 ("LEFTPADDING", (1, 0), (1, -1), 14),
+                 ("TOPPADDING", (0, 0), (-1, -1), 3),
+                 ("BOTTOMPADDING", (0, 0), (-1, -1), 9)])
 
 
 def scale(sec):
@@ -245,9 +261,12 @@ def body_story(spec):
         elif kind == "steps":
             story.append(steps(sec["items"]))
         elif kind == "bullets":
-            story.append(bullets(sec["items"]))
+            story.append(bullets(sec["items"], (spec.get("theme") or {}).get("accent")))
         elif kind == "agenda":
             story.append(agenda(sec["items"]))
+        elif kind == "timeline":
+            th = spec.get("theme") or {}
+            story.append(timeline(sec["items"], th.get("accent", "#2E8FA0"), th.get("accent_text", "#1D6A85")))
         elif kind == "scale":
             story.append(scale(sec))
         elif kind == "lines":
@@ -265,13 +284,21 @@ def body_story(spec):
 
 def band_flowables(spec):
     band = []
+    th = spec.get("theme") or {}
+    light = th.get("band") == "light"
+    acc = HexColor(th.get("accent_text", "#A63D78"))
+    def bp(text, key):
+        if not light:
+            return p(text, key)
+        color = {"b_eyebrow": acc, "b_title": NAVY, "b_sub": MUTED, "b_meta": acc}[key]
+        return Paragraph(escape(str(text)), ParagraphStyle(key + "_l", parent=S[key], textColor=color))
     if spec.get("eyebrow"):
-        band.append(p(spec["eyebrow"], "b_eyebrow"))
-    band.append(p(spec["title"], "b_title"))
+        band.append(bp(spec["eyebrow"], "b_eyebrow"))
+    band.append(bp(spec["title"], "b_title"))
     if spec.get("subtitle"):
-        band.append(p(spec["subtitle"], "b_sub"))
+        band.append(bp(spec["subtitle"], "b_sub"))
     if spec.get("meta"):
-        band.append(p(spec["meta"], "b_meta"))
+        band.append(bp(spec["meta"], "b_meta"))
     h = sum(x.wrap(W, 1000)[1] + x.getSpaceAfter() for x in band)
     return band, h
 
@@ -281,8 +308,17 @@ def draw_band(c, spec):
     band_h = h + 1.3 * inch
     if band_h > 3.2 * inch:
         raise SystemExit("OVERFLOW: the title area is too long. Shorten the title or subtitle.")
-    c.setFillColor(NAVY)
-    c.rect(0, PAGE_H - band_h, PAGE_W, band_h, stroke=0, fill=1)
+    th = spec.get("theme") or {}
+    light = th.get("band") == "light"
+    if light:
+        c.setFillColor(HexColor(th.get("accent", "#C2508F")))
+        c.rect(0, PAGE_H - 0.09 * inch, PAGE_W, 0.09 * inch, stroke=0, fill=1)
+        c.setStrokeColor(RULE)
+        c.setLineWidth(0.6)
+        c.line(M, PAGE_H - band_h + 0.12 * inch, PAGE_W - M, PAGE_H - band_h + 0.12 * inch)
+    else:
+        c.setFillColor(NAVY)
+        c.rect(0, PAGE_H - band_h, PAGE_W, band_h, stroke=0, fill=1)
     top = PAGE_H - 0.45 * inch
     if os.path.exists(LOGO):
         c.drawImage(LOGO, M, top - 0.26 * inch, 0.3 * inch, 0.3 * inch, mask="auto")
@@ -290,7 +326,7 @@ def draw_band(c, spec):
     t = c.beginText(M + 0.42 * inch, top - 0.16 * inch)
     t.setFont(BOLD, 9)
     t.setCharSpace(2.2)
-    t.setFillColor(WHITE)
+    t.setFillColor(NAVY if light else WHITE)
     t.textOut("PROTOTYPE")
     c.drawText(t)
     c.restoreState()

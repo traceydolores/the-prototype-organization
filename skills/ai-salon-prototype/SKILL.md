@@ -33,9 +33,10 @@ Anchor idea: originality, courage, and connection are the strongest tools for fu
   "title": "Leading in the Age of AI",
   "subtitle": "<Month Year>",
   "meta": "Focus: <Siren>",
+  "theme": {"band": "light", "accent": "#C2508F", "accent_text": "#A63D78"},
   "sections": [
     {"heading": "Before You Begin", "type": "bullets", "items": ["<2 short setup notes>"]},
-    {"heading": "The Conversation", "type": "agenda", "items": [
+    {"heading": "The Conversation", "type": "timeline", "items": [
       {"time": "5 min", "title": "Open", "body": "Share the anchor: originality, courage, and connection future-proof your career in the AI era. <prompt>"},
       {"time": "10 min", "title": "Spot the Siren", "body": "<prompt>"},
       {"time": "15 min", "title": "<Exercise name>", "body": "<instructions>"},
@@ -46,6 +47,8 @@ Anchor idea: originality, courage, and connection are the strongest tools for fu
   ]
 }
 ```
+
+Keep the theme exactly as written: the AI Salon uses the magenta accent on a white header.
 
 ## Voice
 
