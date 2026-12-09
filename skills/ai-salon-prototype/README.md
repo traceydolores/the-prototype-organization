@@ -1,4 +1,4 @@
-# My Team Salon: Leading in the Age of AI
+# AI Salon: Leading in the Age of AI
 
 From The Prototype Organization, Leadership and Organizational Development.
 

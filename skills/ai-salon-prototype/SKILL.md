@@ -1,11 +1,11 @@
 ---
-name: my-team-salon-prototype
-description: Build a 45-minute Leading in the Age of AI Salon (a guided team conversation) from The Prototype Organization as a branded one-page facilitator PDF. Use when someone asks for a team conversation, workshop, offsite session, or discussion guide about AI and leadership, or asks for a Salon.
+name: ai-salon-prototype
+description: Build a 45-minute Leading in the Age of AI Salon (a guided team conversation) from The Prototype Organization as a branded one-page facilitator PDF. Use when someone asks for a team conversation, workshop, offsite session, or discussion guide about AI and leadership, or asks for an AI Salon.
 ---
 
-# Leading in the Age of AI: My Team Salon
+# Leading in the Age of AI: AI Salon
 
-My Team Salon is a guided team conversation. This 45-minute one helps a team talk honestly about how AI is changing their work, spot one AI-era Siren, and leave with a shared commitment.
+The AI Salon is a 45-minute guided team conversation. It helps a team talk honestly about how AI is changing their work, spot one AI-era Siren, and leave with a shared commitment.
 
 Anchor idea: originality, courage, and connection are the strongest tools for future-proofing your career in the AI era.
 
@@ -29,7 +29,7 @@ Anchor idea: originality, courage, and connection are the strongest tools for fu
 
 ```json
 {
-  "eyebrow": "My Team Salon",
+  "eyebrow": "AI Salon",
   "title": "Leading in the Age of AI",
   "subtitle": "<Month Year>",
   "meta": "Focus: <Siren>",

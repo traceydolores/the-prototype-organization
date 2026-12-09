@@ -19,8 +19,10 @@ Spec format:
      "items": [{"time": "10 min", "title": "Open", "body": "What happens."}]},
     {"heading": "Heading", "type": "scale", "low": "Strongly disagree",
      "high": "Strongly agree", "items": [{"label": "Grit", "text": "Statement."}]},
-    {"heading": "Heading", "type": "lines", "prompt": "Prompt", "count": 3},  # or "fill" for 5 to 3 lines, as many as fit
-    {"eyebrow": "Your Next Step", "type": "callout", "body": "One highlighted idea."}
+    {"heading": "Heading", "type": "lines", "prompt": "Prompt", "count": 3},  # or "fill" for 5 to 2 lines, as many as fit
+    {"eyebrow": "Your Next Step", "type": "callout", "body": "One highlighted idea."},
+    {"type": "handoff", "eyebrow": "Go Further", "body": "One sentence.",
+     "url": "https://portal.theprototype.org/#/start", "label": "portal.theprototype.org/#/start"}
   ],
   "note": "Optional small line at the bottom, such as a research basis or disclaimer."
 }
@@ -41,6 +43,8 @@ from reportlab.lib.units import inch
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
+from reportlab.graphics.barcode import qr
+from reportlab.graphics.shapes import Drawing
 from reportlab.platypus import Flowable, Frame, Paragraph, Spacer, Table, TableStyle
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -88,7 +92,7 @@ S = {
     "b_meta": st("bm", MED, 9, 12, MINT),
     "def": st("df", REG, 9.5, 13, MUTED),
     "eyebrow": st("ey", BOLD, 8.5, 11, TEAL, spaceBefore=12, spaceAfter=2),
-    "h": st("h", BOLD, 13.5, 17, NAVY, spaceBefore=13, spaceAfter=6),
+    "h": st("h", BOLD, 13.5, 17, NAVY, spaceBefore=11, spaceAfter=5),
     "body": st("body", REG, 10.5, 14.5, INK),
     "num": st("num", BOLD, 15, 15, ACCENT),
     "dot": st("dot", BOLD, 10.5, 14.5, ACCENT),
@@ -204,13 +208,34 @@ def callout(sec):
     return [Spacer(1, 12), t]
 
 
+def handoff(sec):
+    """A QR code beside one short line and a tappable link."""
+    size = 0.72 * inch
+    code = qr.QrCodeWidget(sec["url"])
+    x1, y1, x2, y2 = code.getBounds()
+    d = Drawing(size, size, transform=[size / (x2 - x1), 0, 0, size / (y2 - y1), 0, 0])
+    d.add(code)
+    text = []
+    if sec.get("eyebrow"):
+        text.append(p(sec["eyebrow"], "eyebrow"))
+    label = escape(sec.get("label") or sec["url"])
+    text.append(Paragraph(escape(sec["body"]) + "<br/><a href='%s' color='#1D6A85'><b>%s</b></a>" % (escape(sec["url"]), label), S["body"]))
+    t = Table([[d, text]], colWidths=[size + 0.2 * inch, W - size - 0.2 * inch])
+    t.setStyle(TableStyle([
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+        ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+    ]))
+    return [Spacer(1, 8), t]
+
+
 def body_story(spec):
     story = []
     if spec.get("definition"):
         story += [p(spec["definition"], "def"), Spacer(1, 2), Rule(W, 5)]
     for sec in spec.get("sections", []):
         kind = sec.get("type", "text")
-        if kind != "callout":
+        if kind not in ("callout", "handoff"):
             if sec.get("eyebrow"):
                 story.append(p(sec["eyebrow"], "eyebrow"))
             if sec.get("heading"):
@@ -229,6 +254,8 @@ def body_story(spec):
             story += lines(sec)
         elif kind == "callout":
             story += callout(sec)
+        elif kind == "handoff":
+            story += handoff(sec)
         else:
             raise SystemExit("Unknown section type: %s" % kind)
     if spec.get("note"):
@@ -319,10 +346,10 @@ def _with_lines(spec, n):
 
 
 def render(spec, out):
-    # "count": "fill" on a lines section writes as many lines as fit, from 5 down to 3.
+    # "count": "fill" on a lines section writes as many lines as fit, from 5 down to 2.
     has_fill = any(sec.get("type") == "lines" and sec.get("count") == "fill"
                    for sec in spec.get("sections", []))
-    for n in ([5, 4, 3] if has_fill else [None]):
+    for n in ([5, 4, 3, 2] if has_fill else [None]):
         trial = _with_lines(spec, n) if n else spec
         left = _layout(trial, io.BytesIO())
         if left == 0:

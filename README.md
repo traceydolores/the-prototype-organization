@@ -9,7 +9,7 @@ Leadership growth skills for Claude, from The Prototype Organization.
 | Siren Spotter | Individual leaders | One Siren, its Ally, and one exercise for the week |
 | My Team Siren Spotter | Managers and facilitators | One team Siren, its Ally, and a 20-minute team exercise |
 | My Team Pulse | Managers and facilitators | A three-minute team survey |
-| My Team Salon | Managers and facilitators | A 45-minute guided conversation on leading in the age of AI |
+| AI Salon | Managers and facilitators | A 45-minute guided conversation on leading in the age of AI |
 
 Each skill creates a one-page PDF you can print or share. A Siren is a pattern that pulls you off course. An Ally is a strength you can practice to find your way back.
 

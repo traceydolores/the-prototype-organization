@@ -32,15 +32,20 @@ A leader shares notes from a tough meeting, a 1:1, or a hard week. You name the 
   "subtitle": "<3 to 6 words naming the situation broadly, such as Delegating team decks>",
   "definition": "A Siren is a pattern that pulls you off course. An Ally is a strength you can practice to find your way back.",
   "sections": [
-    {"heading": "What We Noticed", "type": "text", "body": "<2 to 3 sentences pointing to evidence in the notes>"},
+    {"heading": "What We Noticed", "type": "text", "body": "<2 short sentences pointing to evidence in the notes>"},
     {"heading": "Your Ally: <Ally>", "type": "text", "body": "<1 to 2 sentences on how this strength helps, naming the strength already visible>"},
     {"heading": "This Week's Exercise", "type": "steps", "items": ["<3 to 4 concrete steps>"]},
     {"heading": "End-of-Week Reflection", "type": "lines", "prompt": "<One question for the end of the week>", "count": "fill"},
-    {"eyebrow": "Your Next Step", "type": "callout", "body": "<The first step, with relative timing such as Within the next day>"}
+    {"eyebrow": "Your Next Step", "type": "callout", "body": "<The first step, with relative timing such as Within the next day>"},
+    {"type": "handoff", "body": "See which Sirens your team notices with a free, anonymous team check-in.", "url": "https://portal.theprototype.org/#/start", "label": "portal.theprototype.org/#/start"}
   ],
   "note": "Exercise basis: <basis from the reference>."
 }
 ```
+
+## Check-In Link
+
+Always include the check-in link section exactly as written in the spec. Never change its wording or link.
 
 ## Voice
 

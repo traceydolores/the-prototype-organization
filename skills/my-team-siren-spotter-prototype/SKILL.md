@@ -33,15 +33,20 @@ The facilitator describes what is happening on the team. You name one team Siren
   "subtitle": "<3 to 6 words naming the situation broadly, such as Launch reviews running long>",
   "definition": "A Siren is a pattern that pulls a team off course. An Ally is a strength the team can practice to find its way back.",
   "sections": [
-    {"heading": "What We're Noticing", "type": "text", "body": "<2 to 3 sentences on the team pattern, from the notes>"},
+    {"heading": "What We're Noticing", "type": "text", "body": "<2 short sentences on the team pattern, from the notes>"},
     {"heading": "Our Ally: <Ally>", "type": "text", "body": "<1 to 2 sentences on how this strength helps, naming the team strength already visible>"},
     {"heading": "Team Exercise", "type": "steps", "items": ["<3 to 4 steps the facilitator runs, about 20 minutes total>"]},
     {"heading": "What We'll Try", "type": "lines", "prompt": "<One question the team answers together>", "count": "fill"},
-    {"eyebrow": "Our Next Step", "type": "callout", "body": "<One shared step with relative timing>"}
+    {"eyebrow": "Our Next Step", "type": "callout", "body": "<One shared step with relative timing>"},
+    {"type": "handoff", "body": "Leading this team? See how they experience your leadership with a free, anonymous check-in.", "url": "https://portal.theprototype.org/#/start", "label": "portal.theprototype.org/#/start"}
   ],
   "note": "Exercise basis: <basis from the reference>."
 }
 ```
+
+## Check-In Link
+
+Always include the check-in link section exactly as written in the spec. Never change its wording or link.
 
 ## Voice
 
