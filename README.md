@@ -15,7 +15,7 @@ Each skill creates a one-page PDF you can print or share. A Siren is a pattern t
 
 ## Getting Started
 
-1. Download a `.skill` file from the `downloads` folder.
+1. Download a `.skill` file from the [latest release](https://github.com/traceydolores/the-prototype-organization/releases/latest).
 2. Add it to Claude as a skill, where your plan allows it.
 3. Ask Claude for what you need, such as "Make a team pulse for December."
 
