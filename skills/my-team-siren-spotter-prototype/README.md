@@ -10,6 +10,17 @@ For managers and facilitators. Describe what is happening on your team. Claude n
 
 Ask Claude something like: "Our launch reviews keep running long and decisions get reversed. What team Siren do you see?"
 
+## Protect Sensitive Information
+
+Before you share anything with Claude, pause and ask yourself: "Am I including anything someone else would expect me to keep private?" A few simple habits protect you, your team, and your organization:
+
+1. Use placeholders for people, projects, and places, such as "my manager" or "Project A."
+2. Frame your request around the task you need done, not the people involved.
+3. Share only the context needed, not entire documents.
+4. Start a fresh chat for each new topic, and use an incognito chat or turn off memory if you'd rather Claude not remember it.
+
+Before using any AI tool for work, check how it collects and uses your data, and follow your organization's AI policy.
+
 ## Using This Skill
 
 Please use these tools as you see fit, guided by your best discretion and judgment. You and your team are responsible for how you use them and for any decisions you make along the way.

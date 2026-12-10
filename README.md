@@ -21,6 +21,10 @@ Each skill creates a one-page PDF you can print or share. A Siren is a pattern t
 
 The full source for each skill is in the `skills` folder.
 
+## Protect Sensitive Information
+
+Before you share anything with Claude, pause and ask: "Am I including anything someone else would expect me to keep private?" Use placeholders for people, projects, and places, frame your request around the task rather than the people, share only the context needed, and start a fresh chat for each new topic. The skills follow the same rules: they use roles instead of names and leave confidential details off every page.
+
 ## Using These Skills
 
 Please use these tools as you see fit, guided by your best discretion and judgment. You and your team are responsible for how you use them and for any decisions you make along the way.
